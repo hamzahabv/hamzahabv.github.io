@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hamzah — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: #8a6e2f;
+  --sand: #F5EDD6;
+  --dark: #0D0B08;
+  --dark2: #161209;
+  --dark3: #1e1810;
+  --text: #e8dcc8;
+  --text-dim: #9a8a6a;
+  --accent: #6B3A2A;
+  --teal: #2A6B65;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.3;
+}
+
+/* ── ARABIC PATTERN BACKGROUND ── */
+.arabic-pattern {
+  position: fixed;
+  inset: 0;
+  opacity: 0.04;
+  background-image: 
+    repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%),
+    repeating-linear-gradient(-45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 22px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(13,11,8,0.95), transparent);
+  backdrop-filter: blur(8px);
+}
+
+.nav-logo {
+  font-family: 'Amiri', serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+/* ── HERO ── */
+#top {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 100px 40px 60px;
+}
+
+/* Radial glow */
+#top::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.arabic-bismillah {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: var(--gold);
+  opacity: 0.25;
+  position: absolute;
+  top: 140px;
+  letter-spacing: 0.05em;
+  animation: fadeIn 2s ease forwards;
+}
+
+.hero-subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  animation: slideUp 1s ease 0.2s both;
+}
+
+.hero-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--sand);
+  letter-spacing: -0.02em;
+  animation: slideUp 1s ease 0.4s both;
+  position: relative;
+}
+
+.hero-name span {
+  color: var(--gold);
+}
+
+.hero-tagline {
+  margin-top: 28px;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+  max-width: 460px;
+  line-height: 1.8;
+  animation: slideUp 1s ease 0.6s both;
+}
+
+/* Ornamental divider */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 40px auto;
+  width: fit-content;
+  animation: fadeIn 1.5s ease 0.8s both;
+}
+
+.ornament-line {
+  height: 1px;
+  width: 80px;
+  background: linear-gradient(to right, transparent, var(--gold-dim));
+}
+
+.ornament-line.right {
+  background: linear-gradient(to left, transparent, var(--gold-dim));
+}
+
+.ornament-gem {
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+/* Stats row */
+.hero-stats {
+  display: flex;
+  gap: 60px;
+  margin-top: 10px;
+  animation: slideUp 1s ease 1s both;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-value {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.stat-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: fadeIn 2s ease 1.5s both;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+/* Live clock */
+.hero-clock {
+  font-family: 'Amiri', serif;
+  font-size: 1rem;
+  color: var(--gold-dim);
+  margin-top: 20px;
+  animation: fadeIn 1s ease 1.2s both;
+}
+
+/* ── SECTION BASE ── */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 100px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--sand);
+  line-height: 1.1;
+  margin-bottom: 40px;
+}
+
+/* ── ABOUT ── */
+#about {
+  border-top: 1px solid rgba(201,168,76,0.12);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-dim);
+  line-height: 2;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.about-quote {
+  font-family: 'Amiri', serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  line-height: 1.6;
+  border-left: 2px solid var(--gold-dim);
+  padding-left: 24px;
+  margin: 30px 0;
+  font-style: italic;
+}
+
+.about-card {
+  background: rgba(201,168,76,0.04);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 4px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-card::before {
+  content: '٭';
+  position: absolute;
+  top: -10px;
+  right: 24px;
+  font-size: 6rem;
+  color: rgba(201,168,76,0.05);
+  font-family: 'Amiri', serif;
+}
+
+.about-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.about-card p {
+  color: var(--text-dim);
+  line-height: 1.8;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+/* ── FAQ ── */
+#faq { border-top: 1px solid rgba(201,168,76,0.12); }
+
+.faq-list { display: flex; flex-direction: column; gap: 0; }
+
+.faq-item {
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  padding: 28px 0;
+  cursor: pointer;
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  color: var(--sand);
+  letter-spacing: 0.05em;
+  user-select: none;
+}
+
+.faq-icon {
+  color: var(--gold);
+  font-size: 1.2rem;
+  transition: transform 0.3s;
+  font-family: 'Amiri', serif;
+}
+
+.faq-answer {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.9;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 300px;
+  padding-top: 16px;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* ── SKILLS ── */
+#skills { border-top: 1px solid rgba(201,168,76,0.12); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.skill-card {
+  background: rgba(201,168,76,0.04);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 4px;
+  padding: 28px;
+  transition: border-color 0.3s, transform 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.skill-card:hover {
+  border-color: rgba(201,168,76,0.4);
+  transform: translateY(-3px);
+}
+
+.skill-icon {
+  font-size: 1.8rem;
+  margin-bottom: 14px;
+}
+
+.skill-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.skill-desc {
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.skill-bar-wrap {
+  margin-top: 16px;
+  height: 2px;
+  background: rgba(201,168,76,0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-bar {
+  height: 100%;
+  background: linear-gradient(to right, var(--gold-dim), var(--gold));
+  border-radius: 2px;
+  transform-origin: left;
+  animation: growBar 1.5s ease forwards;
+}
+
+/* ── PROJECTS (GAMES) ── */
+#projects { border-top: 1px solid rgba(201,168,76,0.12); }
+
+.projects-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.project-card {
+  position: relative;
+  border: 1px solid rgba(201,168,76,0.18);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--dark2);
+  transition: transform 0.35s, border-color 0.35s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.project-art {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-art.hajj {
+  background: linear-gradient(135deg, #1a0e00 0%, #3d2200 40%, #1a0e00 100%);
+}
+
+.project-art.mecca {
+  background: linear-gradient(135deg, #000d1a 0%, #002244 40%, #000d1a 100%);
+}
+
+.project-art-overlay {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    60deg,
+    rgba(201,168,76,0.03) 0px,
+    rgba(201,168,76,0.03) 1px,
+    transparent 1px,
+    transparent 40px
+  );
+}
+
+.project-art-text {
+  font-family: 'Amiri', serif;
+  font-size: 4rem;
+  color: var(--gold);
+  opacity: 0.7;
+  z-index: 1;
+  text-shadow: 0 0 40px rgba(201,168,76,0.5);
+  animation: pulse 3s ease infinite;
+}
+
+.project-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-light);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.project-body {
+  padding: 28px;
+}
+
+.project-number {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.project-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.25rem;
+  color: var(--sand);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.project-subtitle {
+  font-family: 'Amiri', serif;
+  font-size: 1rem;
+  color: var(--gold);
+  margin-bottom: 14px;
+  font-style: italic;
+}
+
+.project-desc {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.project-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--gold-dim);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+/* ── CLIENTS ── */
+#clients { border-top: 1px solid rgba(201,168,76,0.12); }
+
+.clients-grid {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.client-item {
+  background: rgba(201,168,76,0.04);
+  border: 1px solid rgba(201,168,76,0.12);
+  padding: 20px 32px;
+  border-radius: 4px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.client-item:hover {
+  color: var(--gold);
+  border-color: rgba(201,168,76,0.35);
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid rgba(201,168,76,0.12);
+  padding: 60px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-name {
+  font-family: 'Amiri', serif;
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.footer-sub {
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.footer-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.2rem;
+  color: rgba(201,168,76,0.3);
+  margin-top: 40px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1) }
+  50%       { opacity: 0.4; transform: scaleY(0.6) }
+}
+@keyframes growBar {
+  from { width: 0 }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.7 }
+  50%       { opacity: 1 }
+}
+
+/* ── FADE IN ON SCROLL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 18px 24px; }
+  .nav-links { display: none; }
+  section { padding: 70px 24px; }
+  .about-grid, .projects-wrap { grid-template-columns: 1fr; gap: 32px; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 30px; }
+}
+</style>
+</head>
+<body>
+
+<div class="arabic-pattern"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#top" class="nav-logo">طونا · Hamzah</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#clients">Clients</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="top">
+  <div class="arabic-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  
+  <div class="hero-subtitle">Game Tester &amp; Developer</div>
+  <div class="hero-name">HA<span>MZ</span>AH</div>
+
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-gem"></div>
+    <div class="ornament-line right"></div>
+  </div>
+
+  <div class="hero-tagline">
+    Tester for historically-grounded Islamic games.<br>
+    From the plains of Arafah to the streets of Makkah.
+  </div>
+
+  <div class="hero-clock" id="clock">—</div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-value">2</div>
+      <div class="stat-label">Games Tested</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="age-stat">—</div>
+      <div class="stat-label">Days of Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">∞</div>
+      <div class="stat-label">Dedication</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">01 — من أنا</div>
+  <div class="section-title reveal">Everything about me.</div>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm Hamzah — a game tester with a passion for authentic Islamic historical experiences in gaming. My work focuses on ensuring accuracy, immersion, and respect in games that explore the sacred pillars of Islam.
+      </p>
+      <div class="about-quote">
+        "Every pillar has a story. Every message, a legacy."
+      </div>
+      <p>
+        Currently testing two groundbreaking titles: one that guides players through the sacred rites of Hajj, and another that immerses them in the time of the Prophet ﷺ in the holy city of Makkah.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <div class="about-card">
+        <h3>Current Focus</h3>
+        <p>🕌 &nbsp;Authenticity testing for Islamic historical content</p>
+        <p>🎮 &nbsp;Gameplay loop feedback & UX evaluation</p>
+        <p>📖 &nbsp;Narrative accuracy & cultural sensitivity review</p>
+        <p>🗺️ &nbsp;World-building consultation for sacred sites</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-tag">02 — أسئلة شائعة</div>
+  <div class="section-title reveal">Common questions.</div>
+
+  <div class="faq-list reveal">
+
+    <div class="faq-item">
+      <div class="faq-question">
+        What kind of games do you test?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        I specialize in Islamic-themed historical games — particularly titles that aim to educate players about the pillars of Islam, the life of the Prophet ﷺ, and sacred sites like Makkah and Madinah. Both games I'm currently testing are one-of-a-kind experiences.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        What does your testing process look like?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        I test for gameplay flow, cultural authenticity, narrative accuracy, and immersion quality. For Islamic titles specifically, I cross-reference in-game content with historical and religious sources to ensure respectful representation.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Are these games available to the public?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Both titles are still in active development. As a tester, I'm part of early access builds. Public releases will be announced through their official channels in due time, إن شاء الله.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Can I contact you for testing opportunities?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        If you're developing a game with Islamic or Middle Eastern historical themes and need a dedicated tester with cultural insight, feel free to reach out. I'm always open to projects that carry meaningful purpose.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">03 — مهارات</div>
+  <div class="section-title reveal">Experience levels.</div>
+
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎮</div>
+      <div class="skill-name">Game Testing</div>
+      <div class="skill-desc">Systematic QA across gameplay loops, mechanics, and progression systems.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🕌</div>
+      <div class="skill-name">Islamic Knowledge</div>
+      <div class="skill-desc">Deep understanding of Hajj rites, Sirah, and the sacred geography of Makkah.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">📝</div>
+      <div class="skill-name">Bug Reporting</div>
+      <div class="skill-desc">Clear, detailed reports with repro steps, severity ratings, and media attachments.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🏛️</div>
+      <div class="skill-name">Historical Research</div>
+      <div class="skill-desc">Verifying historical settings and narratives for accuracy and cultural sensitivity.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎯</div>
+      <div class="skill-name">UX Feedback</div>
+      <div class="skill-desc">Player-perspective feedback on menus, pacing, accessibility, and onboarding.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Arabic / Cultural</div>
+      <div class="skill-desc">Native cultural insight for authentic Arabic representation in games and media.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">04 — مشاريع</div>
+  <div class="section-title reveal">Games I'm testing.</div>
+
+  <div class="projects-wrap">
+
+    <!-- Game 1 -->
+    <div class="project-card reveal">
+      <div class="project-art hajj">
+        <div class="project-art-overlay"></div>
+        <img src="images/last-pillar.jpg" alt="The Last Pillar">
+      </div>
+      <div class="project-badge">Active — Testing</div>
+      <div class="project-body">
+        <div class="project-number">Game 01</div>
+        <div class="project-title">The Last Pillar</div>
+        <div class="project-subtitle">Hajj — لبيك اللهم لبيك</div>
+        <div class="project-desc">
+          An immersive educational journey through the sacred rites of Hajj. Players learn and perform the pillars of the pilgrimage — from Ihram and Tawaf to Wuquf at Arafah — in an authentic, respectfully crafted experience unlike anything in gaming.
+        </div>
+        <div class="project-tags">
+          <span class="tag">Education</span>
+          <span class="tag">Hajj Rites</span>
+          <span class="tag">Makkah</span>
+          <span class="tag">Spiritual</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game 2 -->
+    <div class="project-card reveal">
+      <div class="project-art mecca">
+        <div class="project-art-overlay"></div>
+        <img src="images/last-message.jpg" alt="The Last Message">
+      </div>
+      <div class="project-badge">Active — Testing</div>
+      <div class="project-body">
+        <div class="project-number">Game 02</div>
+        <div class="project-title">The Last Message</div>
+        <div class="project-subtitle">Makkah — عصر النبوة</div>
+        <div class="project-desc">
+          Step into the city of Makkah during the era of the Prophet Muhammad ﷺ. Walk the same streets, witness pivotal moments of early Islam, and experience the profound weight of the final revelation in a historically faithful open world.
+        </div>
+        <div class="project-tags">
+          <span class="tag">Historical</span>
+          <span class="tag">Sirah</span>
+          <span class="tag">Open World</span>
+          <span class="tag">Prophetic Era</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLIENTS / COLLABORATIONS -->
+<section id="clients">
+  <div class="section-tag">05 — تعاون</div>
+  <div class="section-title reveal">Collaborations.</div>
+
+  <div class="clients-grid reveal">
+    <div class="client-item">The Last Pillar</div>
+    <div class="client-item">The Last Message</div>
+    <div class="client-item">Open to More</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ornament" style="margin-bottom:28px;">
+    <div class="ornament-line"></div>
+    <div class="ornament-gem"></div>
+    <div class="ornament-line right"></div>
+  </div>
+  <div class="footer-name">Hamzah</div>
+  <div class="footer-sub">Game Tester · Islamic Historical Games</div>
+  <div class="footer-arabic">وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ</div>
+</footer>
+
+<script>
+// Clock
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock').textContent = `Current time: ${h}:${m}:${s}`;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// Days counter (from a rough start date)
+const start = new Date('2024-01-01');
+const days = Math.floor((Date.now() - start) / 86400000);
+document.getElementById('age-stat').textContent = days.toLocaleString();
+
+// FAQ toggle
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-question').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
